@@ -1,70 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Find Your Fit - Shades of You</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Fit — Shades of You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#221D19;--indigo:#25405E;--indigo-soft:#5A7690;--rust:#A5461F;--cream:#F3E7CB;--cream-deep:#EAD9AE;--wax:#C9973C;--sage:#5C7A54;--paper:#FBF6EA}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px;background:var(--paper);font-family:'Work Sans',sans-serif;color:var(--ink);display:flex;justify-content:center}
+.card{width:100%;max-width:400px;background:var(--cream);border:1px solid rgba(37,64,94,0.25);border-radius:14px;padding:28px 24px 24px;position:relative;overflow:hidden}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--rust);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:14px;height:1px;background:var(--rust);display:inline-block}
+h1{font-family:'Fraunces',serif;font-weight:500;font-style:italic;font-size:26px;line-height:1.15;margin:0 0 6px;color:var(--indigo)}
+.sub{font-size:13.5px;line-height:1.5;color:var(--ink);opacity:0.75;margin:0 0 22px}
+label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--indigo);margin-bottom:6px}
+.unit-toggle{display:flex;gap:8px;margin-bottom:16px}
+.unit-chip{flex:1;text-align:center;padding:7px 6px;border-radius:8px;border:1px solid rgba(37,64,94,0.35);background:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.unit-chip.active{background:var(--wax);border-color:var(--wax);color:var(--ink)}
+.field{margin-bottom:16px}
+input[type=number],select{width:100%;font-family:'Work Sans',sans-serif;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid rgba(37,64,94,0.35);background:var(--paper);color:var(--ink);appearance:none}
+input[type=number]:focus,select:focus{outline:2px solid var(--wax);outline-offset:1px}
+.chips{display:flex;gap:8px}
+.chip{flex:1;text-align:center;padding:9px 6px;border-radius:8px;border:1px solid rgba(37,64,94,0.35);background:var(--paper);font-size:13px;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.chip.active{background:var(--indigo);border-color:var(--indigo);color:var(--cream)}
+.checkline{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);opacity:0.8;margin:14px 0 20px}
+.checkline input{width:15px;height:15px;accent-color:var(--rust)}
+button.cta{width:100%;padding:13px;border:none;border-radius:8px;background:var(--rust);color:var(--paper);font-family:'Work Sans',sans-serif;font-weight:600;font-size:14.5px;letter-spacing:0.02em;cursor:pointer;transition:filter .15s}
+button.cta:hover{filter:brightness(1.08)}
+button.cta:active{filter:brightness(0.95)}
+.result{margin-top:20px;border-radius:10px;position:relative;min-height:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s ease,opacity .5s ease,margin-top .6s ease}
+.result.show{max-height:340px;opacity:1}
+.result-inner{position:relative;background:var(--indigo);border-radius:10px;padding:20px 18px;color:var(--cream);overflow:hidden}
+.dye-mask{position:absolute;inset:0;background:var(--rust);clip-path:polygon(0 0,0 0,0 0,0 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1);mix-blend-mode:normal}
+.dye-mask.run{clip-path:polygon(0% 0%,100% 0%,100% 8%,92% 14%,100% 22%,98% 34%,88% 40%,100% 48%,96% 60%,100% 70%,100% 100%,0% 100%)}
+.result-content{position:relative;z-index:2}
+.size-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.75;margin:0 0 4px}
+.size-value{font-family:'Fraunces',serif;font-weight:600;font-size:34px;margin:0 0 8px;line-height:1}
+.confidence{font-size:12.5px;line-height:1.5;opacity:0.9;margin:0 0 14px}
+.custom-nudge{background:rgba(243,231,203,0.14);border:1px solid rgba(243,231,203,0.35);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.custom-nudge a{color:var(--wax);font-weight:600;text-decoration:underline}
+.requests-block{margin-top:16px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,margin-top .5s ease}
+.requests-block.show{max-height:260px;opacity:1}
+.requests-block label{color:var(--indigo);margin-bottom:6px}
+#requestsBox{width:100%;font-family:'Work Sans',sans-serif;font-size:13.5px;line-height:1.5;padding:10px 12px;border-radius:8px;border:1px solid rgba(37,64,94,0.35);background:var(--paper);color:var(--ink);resize:vertical}
+#requestsBox:focus{outline:2px solid var(--wax);outline-offset:1px}
+.requests-hint{margin:6px 0 0;font-size:11.5px;color:var(--ink);opacity:0.6}
+.chart-toggle{background:none;border:none;padding:0;margin:0 0 18px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--indigo);text-decoration:underline;cursor:pointer;display:block}
+.mini-chart{margin:0 0 18px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease}
+.mini-chart.show{max-height:400px;opacity:1}
+.mini-chart table{width:100%;border-collapse:collapse;font-size:11.5px}
+.mini-chart th,.mini-chart td{text-align:center;padding:5px 4px;border-bottom:1px solid rgba(37,64,94,0.18)}
+.mini-chart th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.04em;text-transform:uppercase;color:var(--indigo)}
+.mini-chart td:first-child,.mini-chart th:first-child{text-align:left;font-weight:600}
+.mini-chart .hl{background:rgba(165,70,31,0.12)}
+.preview-block{margin-top:16px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,margin-top .5s ease}
+.preview-block.show{max-height:200px;opacity:1}
+.preview-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--indigo-soft);margin:0 0 6px}
+.preview-text{font-size:13px;line-height:1.5;background:rgba(37,64,94,0.06);border:1px dashed rgba(37,64,94,0.35);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.insert-btn{width:100%;padding:11px;border:1px solid var(--indigo);border-radius:8px;background:transparent;color:var(--indigo);font-family:'Work Sans',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s}
+.insert-btn:hover{background:var(--indigo);color:var(--cream)}
+.insert-btn.done{border-color:var(--sage);color:var(--sage);cursor:default}
+.insert-btn.done:hover{background:transparent;color:var(--sage)}
+.ba-toggle{display:flex;gap:8px;margin-bottom:10px}
+.ba-chip{flex:1;text-align:center;padding:6px;border-radius:6px;border:1px solid rgba(37,64,94,0.3);background:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;user-select:none}
+.ba-chip.active{background:var(--indigo);border-color:var(--indigo);color:var(--cream)}
+.footnote{margin-top:16px;font-size:11px;color:var(--ink);opacity:0.55;line-height:1.5}
+</style>
 </head>
 <body>
-  <main class="card">
-    <p class="eyebrow">Find your fit</p>
-    <h1>Fits like it's<br>already yours.</h1>
-    <p class="sub">Two questions. No guessing at checkout.</p>
+<div class="card">
+  <p class="eyebrow">Find your fit</p>
+  <h1>Fits like it's<br>already yours.</h1>
+  <p class="sub">Two questions. No guessing at checkout.</p>
 
-    <div class="field">
-      <label for="height">Your height (cm)</label>
-      <input type="number" id="height" placeholder="e.g. 162" min="130" max="200">
+  <button class="chart-toggle" id="chartToggle" type="button">See SOY's size chart ▾</button>
+  <div class="mini-chart" id="miniChart">
+    <table>
+      <thead><tr><th>Size</th><th>Bust</th><th>Hip</th></tr></thead>
+      <tbody id="miniChartBody"></tbody>
+    </table>
+  </div>
+
+  <div class="unit-toggle" id="unitToggle">
+    <div class="unit-chip active" data-unit="in">Inches</div>
+    <div class="unit-chip" data-unit="cm">Centimetres</div>
+  </div>
+
+  <div class="field">
+    <label for="bust">Bust</label>
+    <input type="number" id="bust" placeholder="e.g. 36" step="0.25">
+  </div>
+
+  <div class="field">
+    <label for="hip">Hip</label>
+    <input type="number" id="hip" placeholder="e.g. 40" step="0.25">
+  </div>
+
+  <div class="field">
+    <label>How you like it to sit</label>
+    <div class="chips" id="fitChips">
+      <div class="chip" data-fit="snug">Snug</div>
+      <div class="chip active" data-fit="regular">Regular</div>
+      <div class="chip" data-fit="relaxed">Relaxed</div>
     </div>
+  </div>
 
-    <div class="field">
-      <label for="usual">Your usual size (India)</label>
-      <select id="usual">
-        <option value="0">XS</option>
-        <option value="1" selected>S</option>
-        <option value="2">M</option>
-        <option value="3">L</option>
-        <option value="4">XL</option>
-        <option value="5">2XL</option>
-      </select>
-    </div>
+  <label class="checkline">
+    <input type="checkbox" id="between">
+    I'm often stuck between two sizes
+  </label>
 
-    <div class="field">
-      <label>How you like it to sit</label>
-      <div class="chips" id="fitChips">
-        <button class="chip" type="button" data-fit="snug">Snug</button>
-        <button class="chip active" type="button" data-fit="regular">Regular</button>
-        <button class="chip" type="button" data-fit="relaxed">Relaxed</button>
-      </div>
-    </div>
+  <button class="cta" id="revealBtn">Reveal my size</button>
 
-    <label class="checkline">
-      <input type="checkbox" id="between">
-      I'm often stuck between two sizes
-    </label>
-
-    <button class="cta" id="revealBtn" type="button">Reveal my size</button>
-
-    <section class="result" id="result" aria-live="polite">
-      <div class="result-inner">
-        <div class="dye-mask" id="dyeMask"></div>
-        <div class="result-content">
-          <p class="size-label">Recommended</p>
-          <p class="size-value" id="sizeOut">M</p>
-          <p class="confidence" id="confOut">Good match for your height and usual size.</p>
-          <div class="custom-nudge" id="customNudge">
-            Between sizes? We'll custom-tailor this to your exact measurements - <strong>free</strong>, no extra wait. <a href="#">Add free custom fit</a>
-          </div>
+  <div class="result" id="result">
+    <div class="result-inner">
+      <div class="dye-mask" id="dyeMask"></div>
+      <div class="result-content">
+        <p class="size-label">Recommended</p>
+        <p class="size-value" id="sizeOut">M</p>
+        <p class="confidence" id="confOut">Good match for your height and usual size.</p>
+        <div class="custom-nudge" id="customNudge" style="display:none;">
+          Between sizes? We'll custom-tailor this to your exact measurements — <strong>free</strong>, no extra wait.
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <p class="footnote">Prototype for the SOY product page - replaces the current "Size guide" popup, and sits right beside the existing "Custom Size / Alterations" link so the free offer is visible at the moment of doubt, not three sections down the page.</p>
-  </main>
+  <div class="preview-block" id="previewBlock">
+    <p class="preview-label">Ready to add to your order</p>
+    <p class="preview-text" id="previewText"></p>
+    <button class="insert-btn" id="insertBtn" type="button">Insert into requests box →</button>
+  </div>
 
-  <script src="script.js"></script>
+  <div class="requests-block" id="requestsBlock" style="display:none;">
+    <label for="requestsBox">Size / custom requests (optional)</label>
+    <div class="ba-toggle" id="baToggle">
+      <div class="ba-chip active" data-mode="before">Before (current site)</div>
+      <div class="ba-chip" data-mode="after">After</div>
+    </div>
+    <textarea id="requestsBox" rows="3" placeholder="Optional — add any special requests here"></textarea>
+    <p class="requests-hint" id="requestsHint">This is what shoppers see today — an empty box with no guidance.</p>
+  </div>
+
+  <p class="footnote">Prototype for the SOY product page — replaces the current "Size guide" popup, and turns the existing blank "requests (optional)" box into something pre-filled instead of a guess.</p>
+</div>
+<script>
+const sizes  = ["XXS","XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"];// SOY's actual published size chart (inches): bust, hip
+const chart = [  {size:"XXS", bust:32, hip:36},  {size:"XS",  bust:34, hip:38},  {size:"S",   bust:36, hip:40},  {size:"M",   bust:38, hip:42},  {size:"L",   bust:40, hip:44},  {size:"XL",  bust:42, hip:46},  {size:"2XL", bust:44, hip:48},  {size:"3XL", bust:46, hip:51},  {size:"4XL", bust:48, hip:54},  {size:"5XL", bust:50, hip:56},  {size:"6XL", bust:52, hip:58},];
+
+// populate the mini reference chart
+const miniChartBody = document.getElementById('miniChartBody');
+chart.forEach(row => {  const tr = document.createElement('tr');  tr.innerHTML = `<td>${row.size}</td><td>${row.bust}"</td><td>${row.hip}"</td>`;  tr.dataset.size = row.size;  miniChartBody.appendChild(tr);});
+
+document.getElementById('chartToggle').addEventListener('click', (e) => {  const el = document.getElementById('miniChart');  const open = el.classList.toggle('show');  e.target.textContent = open ? "Hide SOY's size chart ▴" : "See SOY's size chart ▾";});
+
+const chips = document.querySelectorAll('.chip');
+let fit = 'regular';
+chips.forEach(c => c.addEventListener('click', () => {  chips.forEach(x => x.classList.remove('active'));  c.classList.add('active');  fit = c.dataset.fit;}));
+
+let unit = 'in';
+const unitChips = document.querySelectorAll('.unit-chip');
+const bustInput = document.getElementById('bust');
+const hipInput = document.getElementById('hip');
+const bustLabel = document.querySelector('label[for="bust"]');
+const hipLabel = document.querySelector('label[for="hip"]');
+
+unitChips.forEach(u => u.addEventListener('click', () => {  if (u.dataset.unit === unit) return;  const newUnit = u.dataset.unit;  const convert = (val, toUnit) => {    if (val === '' || isNaN(parseFloat(val))) return '';    const n = parseFloat(val);    return toUnit === 'cm' ? (n * 2.54).toFixed(1) : (n / 2.54).toFixed(2);  };  bustInput.value = convert(bustInput.value, newUnit);  hipInput.value = convert(hipInput.value, newUnit);  unit = newUnit;  unitChips.forEach(x => x.classList.remove('active'));  u.classList.add('active');  const step = unit === 'cm' ? '0.5' : '0.25';  bustInput.placeholder = unit === 'cm' ? 'e.g. 91' : 'e.g. 36';  hipInput.placeholder = unit === 'cm' ? 'e.g. 102' : 'e.g. 40';  bustInput.step = step;  hipInput.step = step;  bustLabel.textContent = `Bust (${unit === 'cm' ? 'cm' : 'in'})`;  hipLabel.textContent = `Hip (${unit === 'cm' ? 'cm' : 'in'})`;}));
+
+function sizeForMeasurement(value, key){  for (const row of chart){    if (value <= row[key]) return row.size;  }  return chart[chart.length-1].size;}
+
+let computedNote = '';
+const requestsBox = document.getElementById('requestsBox');
+const requestsHint = document.getElementById('requestsHint');
+const baChips = document.querySelectorAll('.ba-chip');
+let inserted = false;
+
+function setBAMode(mode){  baChips.forEach(c => c.classList.toggle('active', c.dataset.mode === mode));  if (mode === 'before'){    requestsBox.value = '';    requestsBox.disabled = true;    requestsHint.textContent = "This is what shoppers see today — an empty box with no guidance."  } else {    requestsBox.value = computedNote;    requestsBox.disabled = false;    requestsHint.textContent = "Filled in for you — edit or add anything else before checkout."  }}
+
+baChips.forEach(c => c.addEventListener('click', () => setBAMode(c.dataset.mode)));
+
+document.getElementById('insertBtn').addEventListener('click', (e) => {  setBAMode('after');  inserted = true;  e.target.textContent = "✓ Inserted into requests box";  e.target.classList.add('done');});
+
+document.getElementById('revealBtn').addEventListener('click', () => {  let bust = parseFloat(bustInput.value);  let hip = parseFloat(hipInput.value);  const between = document.getElementById('between').checked;  if (isNaN(bust) || isNaN(hip)) return;  const bustIn = unit === 'cm' ? bust / 2.54 : bust;  const hipIn = unit === 'cm' ? hip / 2.54 : hip;  const bustSize = sizeForMeasurement(bustIn, 'bust');  const hipSize = sizeForMeasurement(hipIn, 'hip');  const bustIdx = sizes.indexOf(bustSize);  const hipIdx = sizes.indexOf(hipSize);  const gap = Math.abs(bustIdx - hipIdx);  let idx = Math.max(bustIdx, hipIdx);  if (fit === 'relaxed') idx = Math.min(idx + 1, sizes.length - 1);  if (fit === 'snug') idx = Math.max(idx - 1, 0);  const recommend = sizes[idx];  const mismatch = bustSize !== hipSize;  const wideMismatch = gap > 1;  const showCustomNudge = between || mismatch;  document.getElementById('sizeOut').textContent = recommend;  document.getElementById('confOut').textContent = wideMismatch    ? `Your bust (${bustSize}) and hip (${hipSize}) span more than one size — a strong case for free custom tailoring rather than picking off the rack.`    : mismatch    ? `Your bust matches ${bustSize}, hip matches ${hipSize} — we've gone with the larger for comfort.`    : (fit === 'regular' ? "Matches SOY's size chart exactly." :       fit === 'snug' ? "Sized down from your chart match, for a closer fit." :       "Sized up from your chart match, for a relaxed fit.");  document.getElementById('customNudge').style.display = showCustomNudge ? 'block' : 'none';  document.querySelectorAll('#miniChartBody tr').forEach(tr => {    tr.classList.toggle('hl', tr.dataset.size === bustSize || tr.dataset.size === hipSize);  });  const unitLabel = unit === 'cm' ? 'cm' : '"';  let note = `Bust ${bust}${unitLabel}, hip ${hip}${unitLabel} — matches ${recommend} on your size chart.`;  if (wideMismatch) note += ` Bust and hip span more than one size — please custom-tailor between ${bustSize}/${hipSize}.`;  else if (showCustomNudge) note += ` Bust/hip fall across two sizes — please custom-tailor between ${bustSize}/${hipSize} for the best fit.`;  computedNote = note;  document.getElementById('previewText').textContent = note;  document.getElementById('previewBlock').classList.add('show');  inserted = false;  const insertBtn = document.getElementById('insertBtn');  insertBtn.textContent = 'Insert into requests box →';  insertBtn.classList.remove('done');  document.getElementById('requestsBlock').style.display = 'block';  document.getElementById('requestsBlock').classList.add('show');  setBAMode('before');  const resultEl = document.getElementById('result');  const mask = document.getElementById('dyeMask');  resultEl.classList.add('show');  mask.classList.remove('run');  void mask.offsetWidth;  requestAnimationFrame(() => mask.classList.add('run'));});
+</script>
 </body>
 </html>
