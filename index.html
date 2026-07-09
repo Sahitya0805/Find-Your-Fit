@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Fit - Shades of You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Find your fit</p>
+    <h1>Fits like it's<br>already yours.</h1>
+    <p class="sub">Two questions. No guessing at checkout.</p>
+
+    <div class="field">
+      <label for="height">Your height (cm)</label>
+      <input type="number" id="height" placeholder="e.g. 162" min="130" max="200">
+    </div>
+
+    <div class="field">
+      <label for="usual">Your usual size (India)</label>
+      <select id="usual">
+        <option value="0">XS</option>
+        <option value="1" selected>S</option>
+        <option value="2">M</option>
+        <option value="3">L</option>
+        <option value="4">XL</option>
+        <option value="5">2XL</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>How you like it to sit</label>
+      <div class="chips" id="fitChips">
+        <button class="chip" type="button" data-fit="snug">Snug</button>
+        <button class="chip active" type="button" data-fit="regular">Regular</button>
+        <button class="chip" type="button" data-fit="relaxed">Relaxed</button>
+      </div>
+    </div>
+
+    <label class="checkline">
+      <input type="checkbox" id="between">
+      I'm often stuck between two sizes
+    </label>
+
+    <button class="cta" id="revealBtn" type="button">Reveal my size</button>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="result-inner">
+        <div class="dye-mask" id="dyeMask"></div>
+        <div class="result-content">
+          <p class="size-label">Recommended</p>
+          <p class="size-value" id="sizeOut">M</p>
+          <p class="confidence" id="confOut">Good match for your height and usual size.</p>
+          <div class="custom-nudge" id="customNudge">
+            Between sizes? We'll custom-tailor this to your exact measurements - <strong>free</strong>, no extra wait. <a href="#">Add free custom fit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">Prototype for the SOY product page - replaces the current "Size guide" popup, and sits right beside the existing "Custom Size / Alterations" link so the free offer is visible at the moment of doubt, not three sections down the page.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
